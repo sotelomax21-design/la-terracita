@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Terracita · Menú</title>
+<meta name="description" content="Menú digital de La Terracita: Cocina Exquisita con vista a la bahía de Zihuatanejo.">
+<meta name="theme-color" content="#FDEFE3">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/bahia.jpg">
+<style>
+:root{
+  --cream:#FDEFE3; --cream2:#FCE3D3; --red:#EA1E50; --red2:#E5392E; --gold:#B08A57; --orange:#F39A2B; --orange2:#F26B2A;
+  --sea:#2F6E8E; --sea2:#E3EEF3; --line:#F3B184; --line2:#EE8E7A; --ink:#3B302C; --muted:#6c5d55; --brown:#6E3F1C; --paper:#fff;
+  --ease:cubic-bezier(.4,0,.2,1); --out:cubic-bezier(.05,.7,.1,1); --navh:58px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:"Crimson Pro",Georgia,serif;color:var(--ink);background:var(--cream);overflow-x:hidden;font-size:17px}
+body.locked{overflow:hidden}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit}
+
+.lang{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top));right:12px;font:700 13px/1 "Playfair Display";letter-spacing:.12em;background:var(--paper);color:var(--red);padding:11px 14px;border-radius:99px;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(110,63,28,.15);transition:transform .15s var(--ease)}
+.lang:active{transform:scale(.92)}
+
+/* ---------- hero: la bahía ---------- */
+.hero{position:relative;height:92svh;min-height:600px;max-height:980px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:calc(64px + env(safe-area-inset-top)) 18px 0;overflow:hidden;isolation:isolate;background:#9fb6c4}
+.hero .poster,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transform:translate3d(0,calc(var(--py,0)*.3px),0) scale(1.05)}
+.hero video{opacity:0;transition:opacity 1s var(--ease)}
+.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,50,70,.25) 0%,rgba(20,50,70,0) 22%,rgba(253,239,227,0) 80%,var(--cream) 100%)}
+.view{position:absolute;bottom:58px;left:0;right:0;justify-content:center;padding:0 16px;font:italic 500 15px/1.25 "Playfair Display";color:#fff;text-shadow:0 1px 10px rgba(0,30,50,.45);display:flex;gap:8px;align-items:center;opacity:0}
+.view svg{flex:none;width:22px;height:22px}
+body.ready .view{animation:rise .8s var(--out) .3s forwards}
+.card{position:relative;background:rgba(253,239,227,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:22px 24px 18px;text-align:center;max-width:340px;width:100%;
+  box-shadow:0 0 0 5px rgba(253,239,227,.9),0 0 0 6px var(--line),0 30px 50px -26px rgba(40,60,80,.6);border-radius:4px 4px 28px 4px;opacity:0;transform:translateY(22px)}
+body.ready .card{animation:rise .8s var(--out) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.logos{position:relative}
+.logos img{width:min(52vw,220px);margin:0 auto;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.logos .l2{position:absolute;inset:0;opacity:0;transform:translateY(8px)}
+body[data-menu=cafeteria] .logos .l1{opacity:0;transform:translateY(-8px)}
+body[data-menu=cafeteria] .logos .l2{opacity:1;transform:none}
+.sub{display:block;margin-top:6px;font:600 14px "Playfair Display";letter-spacing:.3em;color:var(--brown)}
+body[data-menu=cafeteria] .sub{visibility:hidden}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:700 13px "Playfair Display";letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--red);text-decoration:none;padding:14px 22px 14px 24px;border-radius:99px;box-shadow:0 12px 24px -10px rgba(234,30,80,.7)}
+.cta i{width:18px;height:18px;display:grid;place-items:center;animation:bob 2s var(--ease) infinite}
+.cta i::before{content:"";width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* ---------- tabs + nav ---------- */
+#tabs{display:flex;justify-content:center;gap:6px;margin:-30px auto 0;position:relative;z-index:5;width:max-content;padding:6px;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--line),0 16px 30px -18px rgba(110,63,28,.55)}
+#tabs button{font:600 16px "Playfair Display";padding:11px 22px;border-radius:99px;color:var(--muted);transition:background .3s var(--ease),color .3s}
+#tabs button[aria-selected=true]{background:var(--red);color:#fff}
+#nav{position:sticky;top:0;z-index:30;margin-top:12px;display:flex;align-items:center;gap:2px;padding:calc(8px + env(safe-area-inset-top)) 64px 8px 10px;background:rgba(253,239,227,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.idx-btn{flex:none;width:42px;height:42px;border-radius:12px;background:var(--red);display:grid;place-items:center}
+.idx-btn span,.idx-btn span::before,.idx-btn span::after{display:block;width:18px;height:2px;border-radius:2px;background:#fff;position:relative}
+.idx-btn span::before,.idx-btn span::after{content:"";position:absolute;left:0}
+.idx-btn span::before{top:-6px}.idx-btn span::after{top:6px}
+.idx-btn:active{transform:scale(.92)}
+.nav-track{flex:1;display:flex;gap:2px;overflow-x:auto;padding:2px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 86%,transparent)}
+.nav-track::-webkit-scrollbar{display:none}
+.nav-track a{flex:none;text-decoration:none;font:600 16px "Playfair Display";padding:10px 12px;color:var(--muted);position:relative;transition:color .25s}
+.nav-track a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav-track a.on{color:var(--red)}
+.nav-track a.on::after{transform:scaleX(1)}
+.nav-track a:last-child{margin-right:40px}
+
+/* ---------- featured ---------- */
+main{max-width:780px;margin:0 auto;padding:4px 0 24px;transition:opacity .18s}
+body.switching main{opacity:0}
+#featured{padding:18px 0 0}
+.feat-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 10px}
+.feat-head h2{font:italic 500 clamp(30px,8.4vw,40px)/1 "Playfair Display";color:var(--red)}
+body[data-menu=cafeteria] .feat-head h2{font:400 clamp(40px,11vw,52px)/1 "Great Vibes";color:var(--red2)}
+.swipe{font:italic 400 15px "Crimson Pro";color:var(--muted)}
+.swipe i{display:inline-block;font-style:normal;animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.feat-track{display:flex;gap:14px;overflow-x:auto;padding:4px 20px 16px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.feat-track::-webkit-scrollbar{display:none}
+.feat-card{position:relative;flex:none;width:min(70vw,290px);aspect-ratio:4/5;border-radius:6px 6px 30px 6px;overflow:hidden;scroll-snap-align:start;background:var(--cream2);
+  box-shadow:0 22px 30px -22px rgba(110,63,28,.8);opacity:0;transform:translateY(18px);transition:transform .5s var(--out) calc(var(--i)*60ms),opacity .45s var(--ease) calc(var(--i)*60ms)}
+#featured.in .feat-card{opacity:1;transform:none}
+.feat-card:active{transform:scale(.97);transition-duration:.12s}
+.feat-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(40,20,10,.8))}
+.feat-info{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.feat-name{font:600 21px/1.1 "Playfair Display";text-wrap:balance}
+.feat-price{flex:none;font:700 18px "Playfair Display";color:var(--orange)}
+.feat-tag{position:absolute;z-index:1;top:12px;left:12px;font:700 11px "Playfair Display";letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);padding:7px 11px;border-radius:99px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+/* platillos sin foto: tarjeta tipográfica */
+.feat-card.text{background:linear-gradient(160deg,#fff 0%,var(--cream2) 100%);box-shadow:0 0 0 1px var(--line) inset,0 22px 30px -22px rgba(110,63,28,.6)}
+.feat-card.text::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(243,154,43,.28),transparent 70%)}
+.feat-card.text::after{background:none}
+.feat-card.text .feat-desc{position:absolute;left:18px;right:18px;top:22px;font:italic 400 17px/1.35 "Crimson Pro";color:var(--muted);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.feat-card.text .feat-info{color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
+.feat-card.text .feat-name{font:italic 600 26px/1.05 "Playfair Display";color:var(--red)}
+.feat-card.text .feat-price{color:var(--orange2)}
+.feat-dots{display:flex;justify-content:center;gap:6px;padding:0 0 4px}
+.feat-dots i{width:6px;height:6px;border-radius:9px;background:rgba(176,138,87,.35);transition:width .3s var(--ease),background .3s}
+.feat-dots i.on{width:20px;background:var(--orange)}
+
+/* ---------- sections ---------- */
+.sec{position:relative;margin:30px 14px;padding:26px 18px 20px;background:var(--paper);border-radius:4px 4px 28px 4px;
+  box-shadow:0 0 0 5px var(--cream),0 0 0 6px var(--line);opacity:0;transform:translateY(20px);transition:opacity .45s var(--ease),transform .6s var(--out);scroll-margin-top:calc(var(--navh) + 12px)}
+.sec.in{opacity:1;transform:none}
+.sec-head{margin-bottom:10px}
+.sec-head h2{font:700 clamp(22px,6.4vw,30px)/1.1 "Playfair Display";color:var(--gold);letter-spacing:.06em;text-transform:uppercase;display:inline-block;position:relative;padding-bottom:6px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--orange),transparent)}
+.sec.script .sec-head h2{font:italic 500 clamp(32px,9.5vw,44px)/1 "Playfair Display";text-transform:none;letter-spacing:0;color:var(--red)}
+.kicker{font:italic 400 16px "Crimson Pro";color:var(--muted);margin-top:4px}
+body[data-menu=cafeteria] .sec-head h2{color:var(--red2);font-size:clamp(18px,5.2vw,22px);letter-spacing:.14em}
+body[data-menu=cafeteria] .sec.script .sec-head h2{font:400 clamp(44px,12vw,56px)/1 "Great Vibes";letter-spacing:0;color:var(--red2)}
+.note{font-style:italic;color:var(--muted);font-size:15.5px;line-height:1.4;margin:0 0 10px}
+.note.after{margin:12px 0 0}
+.sizes{display:flex;justify-content:flex-end;font:700 15px "Playfair Display";color:var(--orange)}
+.sizes span{display:flex}
+.sizes b{width:54px;text-align:right}
+.items{display:flex;flex-direction:column}
+.item{display:flex;gap:14px;align-items:center;width:100%;padding:12px 2px;border-top:1px solid #f7e3d6}
+.item:first-child{border-top:0}
+.item.has-media{border-radius:12px;transition:background .2s,transform .15s}
+.item.has-media:active{background:#fff6ef;transform:scale(.985)}
+.thumb{position:relative;flex:none;width:84px;height:84px;border-radius:4px 4px 18px 4px;overflow:hidden;background:var(--cream2);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center}
+.play::before{content:"";margin-left:2px;border:5px solid transparent;border-left:8px solid var(--orange2);border-right:0}
+.txt{flex:1;min-width:0}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font:700 18px/1.25 "Crimson Pro"}
+.has-media .name::after{content:"›";margin-left:6px;color:var(--orange2);font-weight:700}
+.badge{font-style:normal;color:var(--orange)}
+.dots{flex:1;min-width:10px}
+.price{font:700 17px "Playfair Display";color:var(--orange2);white-space:nowrap}
+.price.multi{display:flex}
+.price.multi span{width:54px;text-align:right}
+.desc{display:block;font-size:16px;line-height:1.38;color:var(--muted);margin-top:2px}
+.extras{margin-top:12px;padding-top:12px;border-top:1px solid #f3dccd}
+.extras.pre{margin:0 0 10px;padding:0;border:0}
+.ex-title{font:italic 700 14.5px "Crimson Pro";color:var(--ink);letter-spacing:.02em;margin-bottom:8px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:italic 400 16px "Crimson Pro";background:#FFF3EA;box-shadow:0 0 0 1px var(--line) inset;border-radius:99px;padding:6px 14px}
+.chip b{font:700 15px "Playfair Display";font-style:normal;color:var(--orange2);margin-left:4px}
+.foot-notes{text-align:center;font-style:italic;color:var(--muted);padding:6px 28px;opacity:0;transition:opacity .5s}
+.foot-notes.in{opacity:1}
+
+/* ---------- franjas: vista al mar ---------- */
+.band{position:relative;margin:34px 0;height:62vw;min-height:300px;max-height:460px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate;opacity:0;transition:opacity .6s var(--ease)}
+.band.in{opacity:1}
+.band-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,50,70,0) 30%,rgba(20,50,70,.7))}
+.band-txt{padding:0 22px 22px;max-width:560px}
+.band-k{font:700 11px "Playfair Display";letter-spacing:.26em;text-transform:uppercase;opacity:.9}
+.band h3{font:italic 500 clamp(28px,8vw,40px)/1.05 "Playfair Display";margin:6px 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.band p{font-size:17px;line-height:1.35;opacity:.95}
+@media (min-width:780px){.band{margin:40px auto;max-width:760px;border-radius:6px 6px 34px 6px}}
+
+/* ---------- footer ---------- */
+footer{position:relative;text-align:center;padding:0 0 calc(40px + env(safe-area-inset-bottom));margin-top:20px;background:var(--cream2)}
+.visit{position:relative;height:380px;overflow:hidden}
+.visit img{width:100%;height:100%;object-fit:cover}
+.visit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(252,227,211,0) 45%,var(--cream2))}
+.visit p{position:absolute;left:0;right:0;top:22px;z-index:1;font:italic 500 26px/1.1 "Playfair Display";color:#fff;text-shadow:0 2px 14px rgba(0,30,50,.5);padding:0 20px}
+footer .flogo{width:190px;margin:-10px auto 6px;position:relative}
+footer p.cr{font-size:14px;color:var(--muted);max-width:420px;margin:10px auto 0;line-height:1.5;padding:0 24px}
+#toTop{margin-top:18px;font:600 12px "Playfair Display";letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:12px 18px;border-radius:99px;box-shadow:0 0 0 1px var(--gold)}
+#fab{position:fixed;z-index:35;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font:700 20px/1 "Playfair Display";display:grid;place-items:center;text-align:center;box-shadow:0 10px 22px -8px rgba(234,30,80,.7);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .25s,transform .3s var(--out)}
+body.deep #fab{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- sheet ---------- */
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(40,20,10,0);display:flex;align-items:flex-end;justify-content:center;transition:background .3s}
+#sheet[hidden]{display:none}
+#sheet.open{background:rgba(40,20,10,.5)}
+.sheet-card{position:relative;width:100%;max-width:560px;max-height:90vh;overflow:auto;overscroll-behavior:contain;background:var(--cream);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .42s var(--out);will-change:transform}
+#sheet.open .sheet-card{transform:none}
+.sheet-card::before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:rgba(0,0,0,.18)}
+#sheet[data-mode=item] .sheet-card::before{background:rgba(255,255,255,.85)}
+.sheet-close{position:absolute;z-index:3;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(253,239,227,.96);display:grid;place-items:center;font:500 24px/1 "Playfair Display";box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.sheet-media{position:relative;aspect-ratio:4/4.2;max-height:58vh;width:100%;background:var(--cream2);overflow:hidden}
+.sheet-media .sm{width:100%;height:100%;object-fit:cover}
+.sheet-pad{height:34px}
+.sheet-txt{padding:20px 24px calc(28px + env(safe-area-inset-bottom))}
+.sheet-txt h3{font:600 28px/1.1 "Playfair Display";color:var(--red);margin-bottom:8px}
+.sheet-txt p{font-size:18px;line-height:1.45;color:var(--muted)}
+.sheet-price{margin-top:14px;display:flex;gap:18px}
+.sheet-price span{font:700 26px "Playfair Display";color:var(--orange2);display:inline-flex;gap:6px;align-items:baseline}
+.sheet-price small{font:600 13px "Playfair Display";color:var(--gold)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.idx-grid button{background:#fff;box-shadow:0 0 0 1px var(--line) inset;border-radius:4px 4px 16px 4px;padding:15px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.idx-grid b{font:600 17px/1.15 "Playfair Display"}
+.idx-grid small{font:700 12px "Playfair Display";color:#fff;background:var(--orange2);border-radius:99px;min-width:24px;padding:4px 6px;text-align:center}
+.idx-grid button:active{background:var(--cream2)}
+
+@media (min-width:760px){ .feat-card{width:270px} .sec{margin:38px 24px;padding:34px 34px 26px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sec,.feat-card,.card,.view,.band{opacity:1!important}
+  .sec,.feat-card,.card{transform:none!important}
+}
+</style>
+</head>
+<body>
+<button id="langBtn" class="lang" aria-label="Cambiar idioma / Change language">EN</button>
+<header class="hero">
+  <img class="poster" src="img/bahia.jpg" alt="">
+  <video data-portrait="media/bahia-v.mp4" data-landscape="media/bahia-h.mp4" poster="img/bahia.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <p class="view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 17c2.5 0 2.5-1.5 5-1.5S9.5 17 12 17s2.5-1.5 5-1.5 2.5 1.5 5 1.5"/><path d="M2 21c2.5 0 2.5-1.5 5-1.5S9.5 21 12 21s2.5-1.5 5-1.5 2.5 1.5 5 1.5"/><path d="M12 3v9M12 3l5 9h-5"/></svg><span data-i18n="view">Con vista a la bahía de Zihuatanejo</span></p>
+  <div class="card">
+    <h1 class="logos"><img class="l1" src="img/logo.svg" alt="La Terracita"><img class="l2" src="img/logo-cafe.svg" alt="" aria-hidden="true"></h1>
+    <span class="sub">Cocina Exquisita</span>
+    <a class="cta" href="#featured"><span data-i18n="scroll">Ver menú</span><i></i></a>
+  </div>
+</header>
+<div id="tabs" role="tablist"></div>
+<nav id="nav" aria-label="Secciones"></nav>
+<main>
+  <section id="featured"></section>
+  <div id="sections"></div>
+</main>
+<footer>
+  <div class="visit"><img src="img/mesa.jpg" alt="Mesa en la terraza de La Terracita" loading="lazy" decoding="async"><p data-i18n="visit">Desayuna con vista al mar</p></div>
+  <img class="flogo" src="img/logo.svg" alt="La Terracita">
+  <p class="cr" data-i18n="credits"></p>
+  <button id="toTop">↑ Top</button>
+</footer>
+<button id="fab" aria-label="Arriba">↑</button>
+<div id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="sheet-card"><button class="sheet-close" aria-label="Cerrar">×</button><div class="sheet-body"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
